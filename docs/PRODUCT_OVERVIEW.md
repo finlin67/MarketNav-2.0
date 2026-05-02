@@ -2,109 +2,66 @@
 
 ## Positioning
 
-Flight Planner 2.0 is a focused marketing diagnostic and action-planning product for leadership teams that need clarity faster than they need another dashboard.
+Flight Planner 2.0 is V2 of the original product, Marketing Flight Planner (V1).
 
-Its role is not to be a general marketing operating system. Its role is to identify the most important current growth constraint, explain it in plain language, and turn that diagnosis into a practical 90-day plan.
+V1 was a broader, feature-rich concept centered on exploration. It included a Mapbox-based journey map, REAO scoring (Readiness, Efficiency, Alignment, Opportunity), aircraft tier progression, a Tech Stack Audit, a Scenarios library, and a Flight Log.
 
-In product terms, this is a diagnostic-first SaaS experience with premium presentation and a constrained decision flow.
+V2 deliberately narrows scope. The shipped product is a focused diagnostic and action-planning tool: identify the primary growth constraint, explain the recommendation, and convert it into a 90-day plan.
+
+## Product Promise
+
+In about 10 minutes, produce a leadership-ready answer to one question: what should marketing fix first to improve growth outcomes?
+
+The implemented flow is:
+
+1. Context intake
+2. 15-question maturity diagnostic
+3. Results briefing
+4. 90-day plan
+5. Cockpit recap
 
 ## Target Users
 
-Primary users:
+Primary users in the current product model:
 
 - Founder / CEO
 - CMO / VP Marketing
 - Head or Director of Marketing
-- Marketing Operations lead
-- Fractional CMO or consultant working with growth-stage B2B organizations
+- Marketing Operations
+- Consultant / Fractional CMO
 
-Best-fit teams:
+## Core Value Proposition
 
-- Teams with active marketing investment but inconsistent growth outcomes
-- Teams that need a fast executive readout, not a long implementation project
-- Teams that have enough activity to diagnose maturity but not enough operational clarity to know where to focus next
+V2 prioritizes interpretation and action over breadth.
 
-## Core Problem
+- Constraint-first recommendation model
+- Deterministic and explainable scoring
+- One selected plan type tied to the lowest domain
+- Deep, structured plan content with phase/action detail
+- Executive-style output surfaces for communication
 
-Most marketing teams do not lack activity. They lack clarity about which operating constraint is actually limiting growth.
+## What Exists Today
 
-Common symptoms:
+- Client-side SPA with no backend and no user accounts
+- LocalStorage persistence for diagnostic outputs, systems check outputs, and plan progress
+- Results page with executive summary, route layer, domain breakdown, and next move
+- What-If Simulator for score and route projection (simulation only)
+- Systems Check as a supporting, parallel assessment
 
-- Too many initiatives competing for attention
-- Weak connection between marketing activity and pipeline outcomes
-- Inconsistent execution quality or cadence
-- Friction between marketing and sales
-- Low trust in systems, reporting, or attribution
+## What Does Not Exist Today
 
-Flight Planner 2.0 exists to reduce that ambiguity into one answer and one recommended path.
+- Mapbox map surface
+- REAO framework implementation
+- Aircraft tier progression
+- Tech Stack Audit as a standalone feature area
+- Scenarios library as a dedicated module
+- Flight Log workflow
+- Multi-user collaboration, account history, or cloud sync
 
-## Product Promise
+## V1 to V2 Product Thesis
 
-In roughly 10 minutes, identify the marketing growth constraint that matters most and receive a clear 90-day plan to address it.
+V1 optimized for exploration and feature breadth.
 
-That promise is delivered through:
+V2 optimizes for decision clarity and execution focus.
 
-- A structured maturity diagnostic
-- A briefing-style results page
-- A plan mapped to the diagnosed constraint
-- A cockpit view that keeps the output focused and reusable
-
-## Key Differentiators
-
-### 1. Constraint-first, not analytics-first
-
-The product is designed to interpret signal, not collect endless signal. It prioritizes identifying the bottleneck over visualizing every possible data point.
-
-### 2. One recommended path
-
-The app does not try to offer a maze of branches. It picks a single plan type based on the lowest-scoring domain and then reinforces that recommendation consistently across Results, Plan, and Cockpit.
-
-### 3. Executive-friendly output
-
-The tone and structure are built for marketing leadership. Terms like maturity stage, confidence, primary constraint, and recommended next move make the output legible beyond the practitioner layer.
-
-### 4. Content depth over feature breadth
-
-The 90-day plans are not empty placeholders. Each plan contains phases, actions, detailed guidance, and outputs. That depth is where much of the product value currently lives.
-
-### 5. Systems readiness as a supporting layer
-
-Instead of a broad tech-stack catalog, V2 reframes systems evaluation as readiness: can the current operating environment support the recommended route?
-
-## What This Is Not
-
-Flight Planner 2.0 is not:
-
-- A marketing automation platform
-- A CRM or analytics dashboard
-- A scenario library
-- A map-first exploration tool
-- A simulator for modeling future states
-- A multi-user collaboration workspace
-- A general martech catalog or procurement tool
-
-Those ideas belong either to the product's earlier V1 shape or to future expansion areas. They are not the current product.
-
-## The Shift From V1 to V2
-
-The core shift is from breadth to focus.
-
-V1 was oriented around exploration:
-
-- More surfaces
-- More ways to navigate
-- More feature area
-- More emphasis on visual structure and inventories
-
-V2 is oriented around decision clarity:
-
-- Fewer surfaces
-- One primary user journey
-- One recommended output path
-- More emphasis on diagnosis, interpretation, and action
-
-That shift materially changes the product posture.
-
-V1 asked users to explore the landscape.
-
-V2 asks users to answer one question: what should we focus on next?
+The current implementation reflects that thesis directly: fewer surfaces, tighter routing, deterministic decision logic, and depth concentrated in recommendation and plan content.

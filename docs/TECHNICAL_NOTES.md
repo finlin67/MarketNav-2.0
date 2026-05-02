@@ -1,8 +1,8 @@
 # Technical Notes
 
-## Stack
+## Runtime Stack
 
-Current application stack:
+Implemented stack in this codebase:
 
 - React 19
 - TypeScript
@@ -10,189 +10,110 @@ Current application stack:
 - React Router DOM
 - Tailwind CSS
 - Lucide React
-- ESLint with TypeScript and React Hooks rules
+- ESLint
 
-The app is a front-end-only SPA. There is no backend framework, API client, authentication layer, or server persistence in the current implementation.
+No backend runtime, API integration, auth provider, or server persistence is implemented.
 
-## State Management Approach
+## State and Persistence Model
 
-The app uses simple local state plus localStorage persistence.
+State strategy:
 
-Patterns in use:
+- useState for page-level interaction state
+- LocalStorage for persisted result and progress objects
+- No global client store (Redux/Zustand) in active code
 
-- `useState` for page-local flow and UI state
-- helper functions to read and write localStorage
-- typed result objects for downstream rendering
+Persisted keys:
 
-Not in use:
+- flightPlanner.responses
+- flightPlanner.result
+- flightPlanner.systemsCheck.responses
+- flightPlanner.systemsCheck.result
+- flightPlanner.planProgress
 
-- global state store such as Redux, Zustand, or Context-based app state
-- server state management
-- query caching
-- form libraries
+Read/write helpers are inline per page/component and guarded with try/catch.
 
-This is appropriate for the current scope, but the architecture will need to evolve if the product gains accounts, history, collaboration, or richer personalization.
+## Engine Modules
 
-## Key Modules
+### src/lib/scoringEngine.ts
 
-### Diagnostic scoring engine
+Core deterministic diagnostic engine.
 
-File: `src/lib/scoringEngine.ts`
+- Calculates domain averages and overall score
+- Maps overall score to maturity stage/description
+- Selects primary constraint from lowest domain
+- Selects strongest area from highest domain
+- Maps constraint domain to recommendation and plan type
+- Computes confidence level from response count and lower-tail score gap
 
-Responsibilities:
+### src/lib/marketingRoutingEngine.ts
 
-- compute domain scores
-- compute overall score
-- map overall score to maturity stage
-- identify primary constraint and strongest area
-- derive recommended next move
-- derive plan type
-- derive confidence level
-- return the main `DiagnosticResult`
+Route narrative generator used by JourneyLayer.
 
-Characteristics:
+- Converts strongest area + primary constraint + plan type into a route narrative
+- Outputs route metadata and four journey nodes
+- Uses fixed copy maps and templates
 
-- deterministic
-- rule-based
-- easy to read and modify
-- no external dependencies
+### src/lib/systemsCheckEngine.ts
 
-### Marketing routing engine
+Systems readiness engine.
 
-File: `src/lib/marketingRoutingEngine.ts`
+- Averages systems responses into readiness score
+- Maps score to readiness stage
+- Chooses lowest scoring category as systems constraint
+- Returns route impact and recommended systems action
 
-Responsibilities:
+### src/lib/journeyRoutes.ts
 
-- translate a diagnostic result into a narrative route
-- map strongest area and primary constraint into a four-node journey
-- provide copy for the Journey Layer on the Results screen
+Static planType route table.
 
-Characteristics:
+- Used in What-If Simulator projection panel
+- Not used by JourneyLayer itself
 
-- presentation-oriented logic
-- not a navigation controller
-- relies on fixed mappings and route templates
+## Content Modules
 
-### Systems check engine
+### src/data/diagnosticQuestions.ts
 
-File: `src/lib/systemsCheckEngine.ts`
+- Defines 15 diagnostic questions
+- Five domains with fixed option values (20, 40, 60, 80, 100)
 
-Responsibilities:
+### src/data/planContent.ts
 
-- compute systems readiness score
-- map score to systems stage
-- identify the lowest-scoring systems category as the main systems constraint
-- generate route impact text
-- generate recommended systems action text
+- Defines five plan tracks keyed by PlanType
+- Each track includes objective, whyItMatters, three phases, action-level detail, KPI list
 
-Characteristics:
+### src/data/systemsCheckQuestions.ts
 
-- deterministic
-- standalone from the main diagnostic engine
-- currently supportive rather than central
+- Defines systems-check questionnaire categories and options
 
-## Where Logic Lives
+## Page-Orchestration Responsibilities
 
-### Route-level orchestration
+- ContextPage: local form completion and navigation gate only
+- DiagnosticPage: question progression, scoring call, result persistence
+- ResultsPage: result read and briefing composition
+- PlanPage: plan content selection and progress persistence
+- SystemsCheckPage: systems scoring and persistence
+- CockpitPage: summary read model with quick links
 
-Route components in `src/pages` are responsible for:
+## Implementation Facts Worth Calling Out
 
-- managing questionnaire progression
-- assembling response arrays
-- writing and reading localStorage
-- choosing between empty state and loaded state
+- What-If Simulator is implemented and interactive.
+- Simulator projections are transient and do not persist.
+- Systems Check save action navigates to Cockpit.
+- Export and save-later controls are currently placeholders.
 
-### Static product content
+## Tooling and Quality Baseline
 
-Static decision inputs and plan content live under `src/data`:
+Scripts present:
 
-- `diagnosticQuestions.ts`
-- `systemsCheckQuestions.ts`
-- `planContent.ts`
+- npm run dev
+- npm run build
+- npm run lint
 
-This is where much of the product depth currently lives. In particular, `planContent.ts` contains a large portion of the actual user value.
+No test framework or test scripts are currently configured.
 
-### UI composition
+## Technical Constraints
 
-Surface-specific components under `src/components` handle presentation only.
-
-Major groups:
-
-- `layout`
-- `context`
-- `diagnostic`
-- `results`
-- `plan`
-- `cockpit`
-- `journey`
-
-## Persistence Model
-
-Persistence is localStorage-based and entirely client-side.
-
-Implications:
-
-- results survive reload in the same browser
-- no user login is required
-- no cross-device continuity exists
-- no shared team state exists
-
-This is adequate for an early product or prototype, but it is not sufficient for a durable SaaS platform.
-
-## Current Codebase Notes
-
-### Active implementation surfaces
-
-The active product is centered on:
-
-- Diagnostic
-- Results
-- Plan
-- Cockpit
-- Systems Check
-
-### Inactive or legacy artifacts
-
-- `src/lib/journeyRoutes.ts` appears to be an older or alternate route-definition module and is not used to drive the current Journey Layer.
-- `src/components/cockpit/SystemsReadinessCompact.tsx` exists but is not currently rendered by the route-level cockpit surface.
-- `src/App.css` remains from scaffolding and appears unused in the active application.
-
-### Build and quality tooling
-
-Available scripts:
-
-- `npm run dev`
-- `npm run build`
-- `npm run lint`
-
-Current limitations:
-
-- no test script
-- no unit tests
-- no component tests
-- no end-to-end test setup
-
-## Technical Implications for Future Work
-
-### Good foundation for near-term iteration
-
-The current codebase is well-suited to:
-
-- refining recommendation logic
-- improving content depth
-- integrating systems check more tightly
-- adding export behavior
-- improving cockpit interactivity
-
-### Areas that will require architectural change later
-
-The current implementation will eventually need a larger architectural step for:
-
-- user accounts
-- persistence beyond localStorage
-- team collaboration
-- analytics and experimentation
-- AI-backed or service-backed recommendations
-- benchmarking and longitudinal history
-
-The right next move is not a full platform rewrite. The right next move is to keep deepening the current core until the product earns those heavier layers.
+- Browser-only persistence means no cross-device continuity
+- No schema versioning for LocalStorage payloads
+- Duplicate route abstraction exists across marketingRoutingEngine and journeyRoutes
+- Silent storage failure handling may hide client-state issues

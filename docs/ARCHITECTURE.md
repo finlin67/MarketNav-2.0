@@ -2,240 +2,178 @@
 
 ## Overview
 
-Flight Planner 2.0 is a single-page React application with client-side routing, local component state, and localStorage-backed persistence for key outputs.
+Flight Planner 2.0 is a front-end-only React + TypeScript SPA.
 
-There is no backend, no user account model, and no server-side data layer in the current implementation.
+- Client-side routing with react-router-dom
+- Route-level composition through AppShell
+- Local component state for interaction flow
+- LocalStorage persistence for key outputs
 
-## App Structure
+No backend, authentication, API client, or server persistence exists in the current codebase.
 
-The application is organized into five main areas under src:
+## Source Structure
 
-- `pages`: route-level screens
-- `components`: reusable UI grouped by product surface
-- `data`: static questions and plan content
-- `lib`: scoring and routing logic
-- `types`: shared TypeScript models
+Primary folders under src:
 
-## Route Structure
+- pages: route orchestration and local storage reads/writes
+- components: presentational UI grouped by surface
+- data: static questions and plan content
+- lib: deterministic engines and route copy logic
+- types: shared TypeScript domain models
 
-The app is routed through `react-router-dom` inside a shared `AppShell`.
+## Routing Model
 
-Current routes:
+Defined routes in App.tsx:
 
-- `/` -> Home
-- `/context` -> Context intake
-- `/diagnostic` -> Diagnostic questionnaire
-- `/results` -> Diagnostic briefing
-- `/plan` -> 90-day plan
-- `/cockpit` -> Operating cockpit
-- `/systems-check` -> Systems readiness flow
+- / (Home)
+- /context
+- /diagnostic
+- /results
+- /plan
+- /cockpit
+- /systems-check
 
-There are no route guards. Pages that depend on prior results handle missing state by rendering an empty state with a call to restart the flow.
+Fallback route redirects unknown paths to /.
 
-## Primary Flow
+There are no route guards. Pages that require prior data render empty states when data is missing.
 
-The intended product flow is:
+## Implemented User Flow
 
-```text
-Context -> Diagnostic -> Results -> Plan -> Cockpit
-```
+Primary journey implemented in UI copy and step labels:
 
-Including entry and reset behavior, the broader app journey is:
+1. Context (Step 1 of 4)
+2. Diagnostic (Step 2 of 4)
+3. Results (Step 3 of 4)
+4. Plan (Step 4 of 4)
 
-```text
-Home -> Context -> Diagnostic -> Results -> Plan -> Cockpit
-                    \-> Systems Check -> Cockpit
-```
+Cockpit and Systems Check operate as additional surfaces after this flow.
 
-The implemented control flow is slightly looser than the ideal product flow:
+Users can bypass Context from Home and start directly at Diagnostic.
 
-- Users can bypass Context and go directly to Diagnostic.
-- Header navigation exposes Results, Plan, and Cockpit directly.
-- Those later screens recover by showing empty states if no result exists.
+## Data and Decision Flow
 
-## Supporting Layers
+### Context
 
-### Journey Layer
+ContextPage collects five fields:
 
-Journey Layer sits inside Results as an interpretation component.
+- role
+- companySize
+- businessModel
+- growthChallenge
+- teamSize
 
-It does not act as a router, workflow engine, or navigation system. It takes the current diagnostic output and renders a four-node route that explains how the user moves from current strength to target capability.
+Current implementation behavior:
 
-In architecture terms, Journey Layer is a visualization and explanation layer, not a control layer.
+- Stored only in local component state
+- Used only to enable the Continue button
+- Not persisted
+- Not consumed by any engine
+
+### Diagnostic
+
+DiagnosticPage executes a 15-question sequence with five domains and fixed option scores.
+
+On completion:
+
+1. Build DiagnosticResponse[]
+2. Call calculateDiagnosticResult
+3. Persist responses and result to LocalStorage
+4. Navigate to /results
+
+### Results
+
+ResultsPage reads flightPlanner.result and renders:
+
+- Executive summary
+- JourneyLayer
+- Snapshot cards
+- Domain score rows
+- Recommended next move
+- What-If Simulator
+- Systems readiness card
+
+### Plan
+
+PlanPage reads flightPlanner.result, resolves planType, and renders PLAN_CONTENT[planType].
+
+Plan progress behavior:
+
+- Stored in flightPlanner.planProgress
+- Nested by planType and action id
+- Toggle and reset supported per plan
 
 ### Systems Check
 
-Systems Check is implemented as a parallel, optional assessment.
+SystemsCheckPage runs a separate questionnaire and engine.
 
-It has its own question set, scoring logic, result object, and localStorage persistence. It does not currently modify the core diagnostic result, plan selection, or route selection.
+On completion:
 
-In architecture terms, Systems Check is adjacent to the core flow, not deeply integrated into it.
+1. Build SystemsCheckResponse[]
+2. Call calculateSystemsCheckResult
+3. Persist systems responses and result
+4. Navigate to /cockpit
 
-## Data Flow
+Systems Check does not currently modify DiagnosticResult, planType, or saved plan content.
 
-The core data flow is deterministic and local.
+### Cockpit
 
-### 1. Context
+CockpitPage reads flightPlanner.result and assembles summary cards and action links.
 
-Context collects:
+QuickActionsCard conditionally reads and displays flightPlanner.systemsCheck.result.
 
-- role
-- company size
-- business model
-- primary growth challenge
-- marketing team size
+## Persistence Keys
 
-Current reality:
+Implemented LocalStorage keys:
 
-- Stored only in component state
-- Used only to gate the Continue action
-- Not persisted
-- Not passed to any engine
-- Not reflected in results or plan generation
+- flightPlanner.responses
+- flightPlanner.result
+- flightPlanner.systemsCheck.responses
+- flightPlanner.systemsCheck.result
+- flightPlanner.planProgress
 
-### 2. Diagnostic
+Storage access is wrapped in try/catch and falls back silently when unavailable.
 
-The diagnostic uses 15 static questions across five domains:
+## Engine Layer
 
-- strategy
-- pipeline
-- execution
-- alignment
-- systems
+### scoringEngine.ts
 
-Each answer maps to a fixed value: 20, 40, 60, 80, or 100.
+- Domain averages and overall score
+- Maturity stage mapping
+- Lowest-domain primary constraint
+- Highest-domain strongest area
+- Recommended next move text
+- Plan type mapping
+- Confidence level derivation
 
-On completion, the app builds `DiagnosticResponse[]`, calculates `DiagnosticResult`, stores both in localStorage, and navigates to Results.
+### marketingRoutingEngine.ts
 
-### 3. Results
+- JourneyLayer route composition from strongest area, constraint, and plan type
+- Four-node route output with rationale and templated nodes
 
-Results reads `flightPlanner.result` from localStorage and renders:
+### systemsCheckEngine.ts
 
-- executive summary
-- route visualization
-- maturity snapshot
-- domain score breakdown
-- recommended next move
-- systems readiness card
+- Readiness score and stage mapping
+- Lowest-category systems constraint
+- Route impact narrative
+- Recommended systems action narrative
 
-### 4. Plan
+### journeyRoutes.ts
 
-Plan reads the diagnostic result, selects one of five static plan definitions from `PLAN_CONTENT`, and renders:
+- Static planType-to-route table
+- Currently used by What-If Simulator for projected route naming
+- Not used by JourneyLayer itself
 
-- plan objective
-- why it matters
-- three phases
-- action-level detail
-- KPI list
+## Architecture Notes
 
-Plan action completion state is stored separately in localStorage and keyed by plan type.
+Current strengths:
 
-### 5. Cockpit
+- Deterministic decision paths
+- Clean separation between data, logic, and rendering
+- Strong static content depth for plan execution
 
-Cockpit reads the diagnostic result and re-presents it as an operating summary.
+Current constraints:
 
-If a systems check result exists, it appears inside quick actions or readiness surfaces. The cockpit does not compute any new state of its own.
-
-## LocalStorage Usage
-
-The app currently persists five main keys:
-
-- `flightPlanner.responses`
-  - raw diagnostic responses
-- `flightPlanner.result`
-  - computed diagnostic result
-- `flightPlanner.systemsCheck.responses`
-  - raw systems check responses
-- `flightPlanner.systemsCheck.result`
-  - computed systems readiness result
-- `flightPlanner.planProgress`
-  - action completion state for plans
-
-Notes:
-
-- Reads are wrapped in try/catch and fail silently to `null` or empty objects.
-- Persistence is browser-local only.
-- There is no migration strategy or schema versioning.
-
-## Core State Model
-
-### DiagnosticResult
-
-The main result object contains:
-
-- `overallScore`
-- `domainScores`
-- `maturityStage`
-- `maturityDescription`
-- `primaryConstraint`
-- `primaryConstraintDomain`
-- `strongestArea`
-- `strongestAreaDomain`
-- `recommendedNextMove`
-- `confidenceLevel`
-- `planType`
-- `summary`
-
-This is the central state object of the product. Most downstream surfaces are projections of this object.
-
-### SystemsCheckResult
-
-The systems result contains:
-
-- `systemsReadinessScore`
-- `systemsStage`
-- `systemsConstraint`
-- `systemsConstraintDisplay`
-- `routeImpact`
-- `recommendedSystemsAction`
-
-This state is currently additive. It informs messaging but does not reshape the main product output.
-
-### Plan Progress
-
-Plan progress is stored as nested booleans keyed by plan type and action id.
-
-That means:
-
-- progress survives page reloads
-- each plan keeps separate completion state
-- progress is not tied to a user identity or session
-
-## Decision Logic
-
-The decision model is intentionally simple.
-
-### Diagnostic scoring
-
-- Average each domain's responses
-- Average all domain scores into an overall score
-- Map overall score to maturity stage
-- Select lowest-scoring domain as primary constraint
-- Select highest-scoring domain as strongest area
-- Select recommended next move from a fixed lookup table
-- Select plan type from a fixed domain-to-plan mapping
-- Derive confidence level from response count and score gap between the two lowest domains
-
-### Systems check scoring
-
-- Average all systems responses into a readiness score
-- Map score to a systems stage
-- Select the lowest individual response category as the primary systems constraint
-- Map that constraint to route impact and recommended action text
-
-## Architectural Strengths
-
-- Clear separation between content, logic, and presentation
-- Deterministic outputs that are easy to reason about
-- Strong TypeScript modeling for main result objects
-- Reusable component grouping by product surface
-- Graceful empty states when required data is missing
-
-## Architectural Limitations
-
-- No backend or durable account-based persistence
-- Context intake is architecturally disconnected from scoring
-- Systems Check is architecturally adjacent but not integrated
-- No analytics, instrumentation, or event model
-- No automated tests in the current project setup
-- Some legacy or inactive modules remain in the codebase
+- No persistence beyond browser local state
+- Context intake disconnected from decision logic
+- Systems Check integration is present but additive, not transformative
+- Two route utilities exist (marketingRoutingEngine and journeyRoutes)

@@ -39,3 +39,69 @@
     text-decoration: none;
   }
 }
+
+/* ─── What-If Simulator: custom range input ─────────────────────────────── */
+
+.sim-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: transparent;
+}
+.sim-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1e293b;
+}
+
+.sim-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--thumb-color, #38bdf8);
+  border: 2px solid #020617;
+  cursor: pointer;
+  margin-top: -6px;
+  box-shadow: 0 0 0 0 var(--thumb-color, #38bdf8);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.sim-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--thumb-color, #38bdf8);
+  border: 2px solid #020617;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.sim-slider:hover::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--thumb-color, #38bdf8) 20%, transparent);
+  transform: scale(1.1);
+}
+.sim-slider:active::-webkit-slider-thumb {
+  box-shadow: 0 0 0 9px color-mix(in srgb, var(--thumb-color, #38bdf8) 15%, transparent);
+  transform: scale(1.05);
+}
+.sim-slider:hover::-moz-range-thumb {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--thumb-color, #38bdf8) 20%, transparent);
+}
+
+.sim-slider:focus-visible {
+  outline: none;
+}
+.sim-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px #0f172a, 0 0 0 5px var(--thumb-color, #38bdf8);
+}
+
+/* ─── Medium-drama ambient glow on the simulator card ──────────────────── */
+
+@keyframes sim-pulse {
+  0%, 100% { box-shadow: 0 0 32px -8px rgba(56, 189, 248, 0.10); }
+  50%       { box-shadow: 0 0 48px -4px rgba(56, 189, 248, 0.22); }
+}
+
+.sim-active {
+  animation: sim-pulse 3s ease-in-out infinite;
+}

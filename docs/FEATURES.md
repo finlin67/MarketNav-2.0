@@ -1,89 +1,97 @@
 # Features
 
-## Core Features
+## Shipped Features
+
+### Context Intake
+
+- Status: Implemented
+- Scope: five-question business context form with completion gating
+- Limitation: context data is not persisted or used by engines
 
 ### Diagnostic
 
-- Purpose: assess marketing maturity across strategy, pipeline, execution, alignment, and systems, then identify the primary growth constraint.
-- Current status: Complete
-- Notes: implemented as a 15-question sequential flow with deterministic scoring and local persistence of both responses and the computed result.
+- Status: Implemented
+- Scope: 15 questions across strategy, pipeline, execution, alignment, systems
+- Output: DiagnosticResult with score, maturity, constraint, strength, recommendation, confidence, and plan type
 
 ### Results Briefing
 
-- Purpose: translate the diagnostic into an executive-style readout with maturity, strongest area, primary constraint, domain scores, route framing, and recommended next move.
-- Current status: Complete
-- Notes: the results experience is one of the strongest implemented surfaces. It is well-structured and clearly tied to the scoring engine. It also introduces the optional Systems Check.
+- Status: Implemented
+- Scope: executive summary, snapshots, domain scores, recommendation, journey route, systems readiness card
+
+### What-If Simulator
+
+- Status: Implemented
+- Scope: slider-based projection of domain score scenarios
+- Behavior: recalculates projected score, stage, constraint, and route name in memory
+- Limitation: simulation does not modify saved diagnostic or plan data
 
 ### 90-Day Plan
 
-- Purpose: turn the primary constraint into a structured operating plan with phases, actions, outputs, and KPIs.
-- Current status: Complete
-- Notes: five full plan tracks exist and are selected by plan type. Plan progress can be checked off and is persisted locally. Export is visible but not implemented.
+- Status: Implemented
+- Scope: five static plan tracks selected by planType
+- Includes: objective, why-it-matters, three phases, action details, optional steps/output, KPI list
+- Interaction: action checkboxes with LocalStorage-backed progress and reset
 
 ### Cockpit
 
-- Purpose: provide an ongoing summary surface for the active result, current plan, domain readiness, and next action.
-- Current status: Complete
-- Notes: the cockpit is implemented as a recap and quick-access surface rather than an operational workspace. It does not yet include deeper interactivity, collaboration, or live performance updates.
-
-## Supporting Features
-
-### Journey Layer
-
-- Purpose: interpret the diagnostic outcome as a simple route from current strength to target capability.
-- Current status: Complete
-- Notes: implemented on Results as a four-node route visualization. It is descriptive, not interactive, and does not alter routing or plan generation.
+- Status: Implemented
+- Scope: current maturity/status strip, active plan framing, next action card, domain rows, quick links
+- Behavior: reads diagnostic result and optionally systems summary
 
 ### Systems Check
 
-- Purpose: assess whether the team's current marketing systems can support the recommended route and plan.
-- Current status: Partial
-- Notes: the question flow, engine, persistence, and result surfaces are implemented. What is missing is deeper integration into the main recommendation system. Systems Check currently adds context and readiness messaging but does not change plan selection, scoring, or cockpit recommendations.
+- Status: Implemented (standalone)
+- Scope: separate questionnaire and deterministic readiness engine
+- Output: readiness score, systems stage, systems constraint, route impact, recommended systems action
 
-## Future Features
+## Partial or Placeholder Features
 
-### Simulator
+### Save and Continue Later
 
-- Purpose: allow users to model what-if moves before committing to a route or plan.
-- Current status: Planned
-- Notes: no simulator code or route is present in the current application. This exists as a future capability, not a hidden shipped feature.
+- Status: Placeholder
+- Evidence: button exists on Diagnostic but has no click behavior
 
-### Map as Visual Layer
+### Export Plan
 
-- Purpose: reintroduce richer route or journey visualization without returning to a map-first product structure.
-- Current status: Planned
-- Notes: the current Journey Layer preserves some of the route metaphor in compact form. There is no map surface in the codebase today.
+- Status: Placeholder
+- Evidence: disabled button on Plan with tooltip indicating coming soon
 
-### Scenario Expansion
+### Export Summary
 
-- Purpose: broaden recommendations into richer planning modes, use cases, or pre-modeled paths.
-- Current status: Planned
-- Notes: there is no standalone scenario library in the current code. The closest current equivalent is the set of fixed plan types and plan content.
+- Status: Placeholder
+- Evidence: non-interactive coming-soon row in Cockpit quick actions
 
-### Export / Sharing
+### Systems Check Integration Depth
 
-- Purpose: let users package and distribute results or plans.
-- Current status: Partial
-- Notes: export is signaled in the UI through disabled or coming-soon affordances, but no export or sharing logic exists.
+- Status: Partial
+- Current: systems results are displayed in supporting cards
+- Missing: systems output does not alter plan selection, recommendation text, or saved diagnostic result
 
-## Status Summary
+## Not Present in V2 Codebase
+
+- Mapbox journey map
+- REAO scoring model
+- Aircraft tier progression
+- Tech Stack Audit as dedicated feature module
+- Scenario library module
+- Flight Log module
+- Collaboration/team account workflows
+
+## Feature State Summary
 
 ### Complete
 
-- Diagnostic
-- Results Briefing
-- 90-Day Plan
-- Cockpit
-- Journey Layer
+- Context intake UI flow
+- Diagnostic scoring flow
+- Results briefing surface
+- What-If Simulator
+- Plan surface with progress tracking
+- Cockpit summary surface
+- Systems Check standalone flow
 
-### Partial
+### Partial or Placeholder
 
-- Systems Check integration
-- Export / sharing
-
-### Planned
-
-- Simulator
-- Map layer
-- Scenario expansion
-- Collaboration and multi-user workflows
+- Systems Check impact on core recommendation system
+- Save/resume workflow
+- Export workflows

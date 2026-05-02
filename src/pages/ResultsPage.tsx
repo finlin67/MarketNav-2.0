@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Zap } from 'lucide-react'
 import { PageContainer } from '../components/layout/PageContainer'
 import { ExecutiveSummaryCard } from '../components/results/ExecutiveSummaryCard'
 import { SnapshotCard } from '../components/results/SnapshotCard'
@@ -86,8 +86,20 @@ export function ResultsPage() {
           Review your maturity stage, strongest area, primary constraint, and recommended next move.
         </p>
 
+        {/* Jump-to-simulator shortcut */}
+        <div className="mt-4 flex items-center gap-3">
+          <a
+            href="#simulator"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 transition hover:text-sky-300"
+          >
+            <Zap className="h-3 w-3" />
+            Jump to What-If Simulator
+            <ArrowRight className="h-3 w-3" />
+          </a>
+        </div>
+
         {/* Executive Summary */}
-        <div className="mt-10">
+        <div className="mt-8">
           <ExecutiveSummaryCard result={result} />
         </div>
 
@@ -148,14 +160,24 @@ export function ResultsPage() {
           <RecommendedNextMove recommendation={result.recommendedNextMove} />
         </div>
 
-        {/* Systems Readiness */}
-        <div className="mt-4">
-          <SystemsReadinessCard />
+        {/* ── WHAT-IF SIMULATOR ── Promoted, with visual separator */}
+        <div className="mt-10">
+          <div className="mb-4 flex items-center gap-4">
+            <div className="h-px flex-1 bg-slate-800" />
+            <div className="flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/5 px-3 py-1">
+              <Zap className="h-3 w-3 text-sky-400" />
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-sky-400">
+                Scenario Modeling
+              </span>
+            </div>
+            <div className="h-px flex-1 bg-slate-800" />
+          </div>
+          <WhatIfSimulator result={result} />
         </div>
 
-        {/* What-If Simulator */}
+        {/* Systems Readiness — moved below simulator */}
         <div className="mt-4">
-          <WhatIfSimulator result={result} />
+          <SystemsReadinessCard />
         </div>
 
         {/* CTA */}
