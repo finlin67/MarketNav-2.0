@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx tsc *)",
+      "Bash(mkdir -p \"C:/GitProd/MarketNav/flight-planner-v2/src/components/diagnostic\")",
+      "Bash(mkdir -p \"C:/GitProd/MarketNav/flight-planner-v2/src/data\")",
+      "Bash(mkdir -p \"C:/GitProd/MarketNav/flight-planner-v2/src/lib\")",
+      "Bash(mkdir -p \"C:/GitProd/MarketNav/flight-planner-v2/src/types\")"
+    ]
+  }
+}

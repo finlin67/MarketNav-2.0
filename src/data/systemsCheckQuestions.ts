@@ -1,0 +1,108 @@
+import type { SystemsCheckQuestion } from '../types/systemsCheck'
+
+export const systemsCheckQuestions: SystemsCheckQuestion[] = [
+  {
+    id: 'sq1',
+    category: 'crm-foundation',
+    categoryDisplay: 'CRM Foundation',
+    question: 'How reliable is your CRM as the source of truth for accounts, contacts, and pipeline?',
+    options: [
+      { label: 'A', value: 20, text: 'CRM data is inconsistent, outdated, or largely unused by the team.' },
+      { label: 'B', value: 40, text: 'CRM exists and is used, but data quality and adoption are uneven across the team.' },
+      { label: 'C', value: 60, text: 'CRM is actively used for pipeline tracking, but gaps exist in data completeness.' },
+      { label: 'D', value: 80, text: 'CRM is the primary source of truth with regular hygiene and consistent team adoption.' },
+      { label: 'E', value: 100, text: 'CRM is a fully governed, trusted system deeply integrated with marketing and reporting.' },
+    ],
+  },
+  {
+    id: 'sq2',
+    category: 'marketing-automation',
+    categoryDisplay: 'Marketing Automation',
+    question: 'How effectively does your team use marketing automation for campaigns, nurturing, and lifecycle movement?',
+    options: [
+      { label: 'A', value: 20, text: 'No meaningful automation in use; campaigns are executed manually or ad hoc.' },
+      { label: 'B', value: 40, text: 'Basic email automation exists, but lifecycle and nurture flows are minimal.' },
+      { label: 'C', value: 60, text: 'Core automation is in place for campaigns, but lifecycle coverage is incomplete.' },
+      { label: 'D', value: 80, text: 'Automation supports most campaign workflows, nurture, and lifecycle-based triggers.' },
+      { label: 'E', value: 100, text: 'Automation runs a complete, segmented lifecycle system that is actively optimized.' },
+    ],
+  },
+  {
+    id: 'sq3',
+    category: 'analytics-visibility',
+    categoryDisplay: 'Analytics Visibility',
+    question: 'How clearly can your team see what marketing activity contributes to pipeline?',
+    options: [
+      { label: 'A', value: 20, text: 'No consistent reporting exists; contribution to pipeline is unknown.' },
+      { label: 'B', value: 40, text: 'Basic activity metrics are tracked, but pipeline contribution is unclear.' },
+      { label: 'C', value: 60, text: 'A marketing dashboard exists, but pipeline metrics are incomplete or inconsistently reviewed.' },
+      { label: 'D', value: 80, text: 'Marketing-sourced and influenced pipeline is tracked and reviewed on a regular cadence.' },
+      { label: 'E', value: 100, text: 'Full pipeline visibility exists with channel-level attribution reviewed in weekly team meetings.' },
+    ],
+  },
+  {
+    id: 'sq4',
+    category: 'attribution-confidence',
+    categoryDisplay: 'Attribution Confidence',
+    question: 'How much does leadership trust your marketing attribution and reporting?',
+    options: [
+      { label: 'A', value: 20, text: 'Attribution is disputed or absent; marketing impact is largely assumed, not measured.' },
+      { label: 'B', value: 40, text: 'Some attribution data exists, but leadership has low confidence in its accuracy.' },
+      { label: 'C', value: 60, text: 'Attribution is in place, but methodology is inconsistent or not fully accepted across teams.' },
+      { label: 'D', value: 80, text: 'Attribution is documented and accepted by marketing and sales leadership as a reliable signal.' },
+      { label: 'E', value: 100, text: 'Attribution is integrated into forecasting and reviewed at the board level with full confidence.' },
+    ],
+  },
+  {
+    id: 'sq5',
+    category: 'data-quality',
+    categoryDisplay: 'Data Quality',
+    question: 'How clean and consistent is your marketing and sales data?',
+    options: [
+      { label: 'A', value: 20, text: 'Data is fragmented across systems with significant gaps and inconsistencies.' },
+      { label: 'B', value: 40, text: 'Core data exists, but duplicate records, missing fields, and hygiene issues are common.' },
+      { label: 'C', value: 60, text: 'Data quality is acceptable for most use cases, but gaps affect segmentation and reporting.' },
+      { label: 'D', value: 80, text: 'Data is regularly audited with defined standards for key fields and records.' },
+      { label: 'E', value: 100, text: 'Data quality is systematically governed with automated checks and documented standards.' },
+    ],
+  },
+  {
+    id: 'sq6',
+    category: 'tool-integration',
+    categoryDisplay: 'Tool Integration',
+    question: 'How well do your marketing, sales, and reporting tools work together?',
+    options: [
+      { label: 'A', value: 20, text: 'Tools are largely siloed with no consistent data flow between key systems.' },
+      { label: 'B', value: 40, text: 'Some integrations exist, but data sync is unreliable or incomplete.' },
+      { label: 'C', value: 60, text: 'Core systems are connected, but data flow gaps affect reporting accuracy.' },
+      { label: 'D', value: 80, text: 'Most tools are integrated and data flows consistently between key systems.' },
+      { label: 'E', value: 100, text: 'The full stack is integrated with clean, reliable data flowing across all systems.' },
+    ],
+  },
+  {
+    id: 'sq7',
+    category: 'team-utilization',
+    categoryDisplay: 'Team Utilization',
+    question: 'How effectively does your team use the tools it already has?',
+    options: [
+      { label: 'A', value: 20, text: 'Tools are owned but largely underused; the team defaults to manual workarounds.' },
+      { label: 'B', value: 40, text: 'Core features are used, but advanced capabilities are untapped or inconsistently adopted.' },
+      { label: 'C', value: 60, text: 'The team uses tools for primary workflows, but adoption varies across individuals.' },
+      { label: 'D', value: 80, text: 'Tools are actively used with clear ownership and established operating practices.' },
+      { label: 'E', value: 100, text: 'Tool utilization is optimized, documented, and reviewed regularly for effectiveness.' },
+    ],
+  },
+  {
+    id: 'sq8',
+    category: 'systems-governance',
+    categoryDisplay: 'Systems Governance',
+    question: 'How clearly are systems ownership, processes, and data definitions managed?',
+    options: [
+      { label: 'A', value: 20, text: 'No clear ownership exists; processes are informal, ad hoc, and undocumented.' },
+      { label: 'B', value: 40, text: 'Some processes are documented, but ownership and definitions are inconsistent.' },
+      { label: 'C', value: 60, text: 'Key systems have owners, but processes and data definitions are incomplete.' },
+      { label: 'D', value: 80, text: 'Ownership, core processes, and key definitions are documented and actively maintained.' },
+      { label: 'E', value: 100, text: 'A formal governance model defines ownership, processes, standards, and review cadence.' },
+    ],
+  },
+]
