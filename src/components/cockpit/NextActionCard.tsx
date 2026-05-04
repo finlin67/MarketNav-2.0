@@ -22,16 +22,12 @@ export function NextActionCard({ primaryConstraint }: Props) {
   const action = NEXT_ACTIONS[primaryConstraint] ?? DEFAULT_ACTION
 
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-sky-300">
+    <div className="rounded-xl border border-surface-border bg-surface-card p-6">
+      <p className="text-xs uppercase tracking-wider text-accent-primary">
         Next Recommended Action
       </p>
-      <p className="mt-4 text-sm leading-7 text-slate-200">
-        {action}
-      </p>
-      <p className="mt-3 text-xs text-slate-600">
-        Based on your primary constraint.
-      </p>
+      <p className="mt-4 text-sm leading-relaxed text-text-primary">{action}</p>
+      <p className="mt-3 text-xs italic text-text-muted">Based on your primary constraint.</p>
     </div>
   )
 }

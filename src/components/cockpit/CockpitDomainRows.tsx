@@ -10,6 +10,12 @@ const DOMAIN_LABELS: Record<Domain, string> = {
   systems: 'Systems',
 }
 
+function barColor(score: number): string {
+  if (score >= 75) return 'bg-accent-green'
+  if (score >= 50) return 'bg-accent-primary'
+  return 'bg-accent-gold'
+}
+
 interface Props {
   domainScores: DomainScores
   primaryConstraintDomain: Domain
@@ -22,45 +28,38 @@ export function CockpitDomainRows({
   strongestAreaDomain,
 }: Props) {
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-        Readiness by Domain
-      </p>
+    <div className="rounded-xl border border-surface-border bg-surface-card p-6">
+      <p className="text-xs uppercase tracking-wider text-text-muted">Readiness by Domain</p>
 
       <div className="mt-5 space-y-5">
         {DOMAINS.map((domain) => {
           const score = domainScores[domain]
           const isConstraint = domain === primaryConstraintDomain
           const isStrength = domain === strongestAreaDomain
-          const barColor = isConstraint
-            ? 'bg-amber-400'
-            : isStrength
-              ? 'bg-emerald-400'
-              : 'bg-sky-400/70'
 
           return (
             <div key={domain}>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="text-sm font-medium text-white">{DOMAIN_LABELS[domain]}</span>
-                  {isConstraint && (
-                    <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 text-xs font-medium text-amber-300">
-                      Constraint
-                    </span>
-                  )}
+                  <span className="text-sm font-medium text-text-primary">
+                    {DOMAIN_LABELS[domain]}
+                  </span>
                   {isStrength && (
-                    <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2 py-0.5 text-xs font-medium text-emerald-300">
+                    <span className="rounded-full bg-accent-green/20 px-2 py-0.5 text-xs text-accent-green">
                       Strength
                     </span>
                   )}
+                  {isConstraint && (
+                    <span className="rounded-full bg-accent-gold/20 px-2 py-0.5 text-xs text-accent-gold">
+                      Constraint
+                    </span>
+                  )}
                 </div>
-                <span className="shrink-0 text-sm font-semibold tabular-nums text-white">
-                  {score}
-                </span>
+                <span className="shrink-0 font-mono text-sm text-accent-primary">{score}</span>
               </div>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated">
                 <div
-                  className={`h-1 rounded-full ${barColor}`}
+                  className={`h-1.5 rounded-full ${barColor(score)}`}
                   style={{ width: `${score}%` }}
                 />
               </div>

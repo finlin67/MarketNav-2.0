@@ -4,6 +4,7 @@ import { CockpitPage } from './pages/CockpitPage'
 import { ContextPage } from './pages/ContextPage'
 import { DiagnosticPage } from './pages/DiagnosticPage'
 import { Home } from './pages/Home'
+import MapPage from './pages/MapPage'
 import { PlanPage } from './pages/PlanPage'
 import { ResultsPage } from './pages/ResultsPage'
 import { SystemsCheckPage } from './pages/SystemsCheckPage'
@@ -18,6 +19,7 @@ function App() {
         <Route path="results" element={<ResultsPage />} />
         <Route path="plan" element={<PlanPage />} />
         <Route path="cockpit" element={<CockpitPage />} />
+        <Route path="map" element={<MapPage />} />
         <Route path="systems-check" element={<SystemsCheckPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

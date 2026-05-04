@@ -50,11 +50,11 @@ export function DiagnosticPage() {
 
         {/* Step label */}
         <div className="flex items-center gap-3">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-sky-300">
+          <p className="text-sm font-medium uppercase tracking-widest text-accent-primary">
             Diagnostic
           </p>
-          <span className="text-slate-700">·</span>
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-500">
+          <span className="text-surface-border">·</span>
+          <p className="text-sm font-medium uppercase tracking-widest text-text-muted">
             Step 2 of 4
           </p>
         </div>
@@ -96,10 +96,10 @@ export function DiagnosticPage() {
             onClick={handleBack}
             disabled={isFirst}
             className={[
-              'inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition',
+              'flex items-center gap-2 rounded-lg border px-6 py-2.5 text-sm transition',
               isFirst
-                ? 'cursor-not-allowed border-slate-800 text-slate-600'
-                : 'border-slate-700 text-slate-300 hover:border-slate-600 hover:text-white',
+                ? 'cursor-not-allowed border-surface-border text-text-muted'
+                : 'border-surface-border text-text-secondary hover:border-accent-primary hover:text-text-primary',
             ].join(' ')}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -111,10 +111,10 @@ export function DiagnosticPage() {
             onClick={handleNext}
             disabled={!hasAnswer}
             className={[
-              'inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition',
+              'flex shrink-0 items-center gap-2 rounded-lg px-6 py-2.5 text-sm transition',
               hasAnswer
-                ? 'bg-sky-300 text-slate-950 hover:bg-sky-200'
-                : 'cursor-not-allowed bg-slate-800 text-slate-500',
+                ? 'bg-accent-primary font-semibold text-text-inverse hover:bg-accent-secondary'
+                : 'cursor-not-allowed bg-surface-elevated text-text-muted',
             ].join(' ')}
           >
             {isLast ? 'Review Results' : 'Next'}
@@ -126,7 +126,7 @@ export function DiagnosticPage() {
         <div className="mt-5 text-center">
           <button
             type="button"
-            className="text-sm text-slate-600 transition hover:text-slate-400"
+            className="text-sm text-text-muted transition hover:text-text-secondary"
           >
             Save and continue later
           </button>

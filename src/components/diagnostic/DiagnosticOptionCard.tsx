@@ -11,23 +11,23 @@ export function DiagnosticOptionCard({ label, text, selected, onClick }: Props) 
       type="button"
       onClick={onClick}
       className={[
-        'flex w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all sm:p-5',
+        'flex w-full items-start gap-4 rounded-xl p-4 text-left transition-all duration-150',
         selected
-          ? 'border-sky-300/50 bg-sky-400/10 ring-1 ring-inset ring-sky-300/20'
-          : 'border-slate-800 bg-slate-950/50 hover:border-slate-700',
+          ? 'border border-accent-primary bg-accent-muted shadow-glow-cyan'
+          : 'border border-surface-border bg-surface-card hover:border-accent-primary hover:bg-surface-elevated',
       ].join(' ')}
     >
       <span
         className={[
-          'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-          selected ? 'bg-sky-400/20 text-sky-300' : 'bg-slate-800 text-slate-500',
+          'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs',
+          selected
+            ? 'bg-accent-primary text-text-inverse'
+            : 'bg-surface-elevated text-text-muted',
         ].join(' ')}
       >
         {label}
       </span>
-      <span className={`text-sm leading-6 ${selected ? 'text-white' : 'text-slate-300'}`}>
-        {text}
-      </span>
+      <span className="text-sm leading-relaxed text-text-primary">{text}</span>
     </button>
   )
 }

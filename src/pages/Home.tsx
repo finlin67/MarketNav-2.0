@@ -1,88 +1,133 @@
-import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PageContainer } from '../components/layout/PageContainer'
+
+const steps = [
+  {
+    number: '01',
+    title: 'Answer 15 diagnostic questions',
+    body: 'Across five domains: Strategy, Pipeline, Execution, Alignment, and Systems. Takes about 10 minutes.',
+  },
+  {
+    number: '02',
+    title: 'Get your constraint identified',
+    body: 'The engine finds your lowest-scoring domain and names it as your primary growth constraint — with your overall maturity stage and confidence level.',
+  },
+  {
+    number: '03',
+    title: 'Execute a focused 90-day plan',
+    body: 'One plan. One constraint. Phased actions with clear deliverables. Built to hand to a team or present to a board.',
+  },
+]
+
+const domains = ['Strategy', 'Pipeline', 'Execution', 'Alignment', 'Systems']
+
+const previewRows = [
+  {
+    label: 'PRIMARY CONSTRAINT',
+    value: 'Pipeline strategy lacks operating focus',
+  },
+  {
+    label: 'MATURITY STAGE',
+    value: 'Structured but not yet systematic',
+  },
+  {
+    label: 'RECOMMENDED NEXT MOVE',
+    value: 'Align campaign execution to one measurable 90-day growth motion.',
+  },
+]
 
 export function Home() {
   return (
-    <PageContainer>
-      <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <section>
-          <div className="mb-6 inline-flex rounded-full border border-sky-300/20 bg-sky-400/10 px-3 py-1 text-xs font-medium tracking-[0.18em] text-sky-200">
-            EXECUTIVE MARKETING DIAGNOSTIC
-          </div>
+    <>
+    <div className="flex min-h-screen items-center bg-surface-base">
+      <div className="mx-auto w-full max-w-7xl px-6 py-16">
+        <div className="grid gap-16 md:grid-cols-2 md:items-center">
+          <section>
+            <p className="mb-4 text-xs uppercase tracking-widest text-accent-primary">
+              Executive Marketing Diagnostic
+            </p>
 
-          <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
-            Find the constraint limiting your marketing growth.
-          </h1>
+            <h1 className="max-w-2xl text-5xl font-bold text-text-primary">
+              Find the constraint limiting your marketing growth.
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            In 10 minutes, Flight Planner diagnoses your marketing maturity and gives you a board-ready 90-day plan.
-          </p>
+            <p className="mt-6 max-w-xl text-lg text-text-secondary">
+              In 10 minutes, Flight Planner diagnoses your marketing maturity and gives you a board-ready 90-day plan.
+            </p>
 
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link
-              to="/context"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-sky-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-200"
-            >
-              Start with context
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-
-            <Link
-              to="/diagnostic"
-              className="inline-flex items-center justify-center rounded-full border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-900"
-            >
-              Go directly to diagnostic
-            </Link>
-          </div>
-
-          <p className="mt-4 text-sm text-slate-500">
-            No signup required.
-          </p>
-        </section>
-
-        <aside className="rounded-3xl border border-slate-800 bg-slate-900/70 p-6 shadow-2xl shadow-slate-950/60">
-          <div className="flex items-center justify-between border-b border-slate-800 pb-5">
-            <div>
-              <p className="text-sm font-medium text-white">Sample briefing output</p>
-              <p className="mt-1 text-sm text-slate-400">Generated diagnostic summary</p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                to="/context"
+                className="rounded-lg bg-accent-primary px-6 py-3 font-semibold text-text-inverse transition hover:bg-accent-secondary"
+              >
+                Start with context →
+              </Link>
+              <Link
+                to="/diagnostic"
+                className="rounded-lg border border-surface-border px-6 py-3 text-text-secondary transition hover:border-accent-primary hover:text-text-primary"
+              >
+                Go directly to diagnostic
+              </Link>
             </div>
 
-            <div className="rounded-full border border-sky-300/20 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-200">
-              Preview
-            </div>
-          </div>
+            <p className="mt-4 text-xs text-text-muted">No signup required.</p>
+          </section>
 
-          <div className="mt-6 space-y-4">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-                Primary Constraint
-              </p>
-              <p className="mt-2 text-lg font-semibold text-white">
-                Pipeline strategy lacks operating focus
-              </p>
-            </div>
+          <aside className="max-w-sm justify-self-end rounded-xl border border-surface-border bg-surface-card p-6 shadow-card">
+            <p className="text-sm text-text-muted">Sample briefing output</p>
+            <p className="mt-0.5 text-xs text-text-muted">Generated diagnostic summary</p>
 
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-                Maturity Stage
-              </p>
-              <p className="mt-2 text-lg font-semibold text-white">
-                Structured but not yet systematic
-              </p>
+            <div className="mt-4 space-y-3">
+              {previewRows.map((row) => (
+                <div key={row.label} className="rounded-lg bg-surface-elevated p-4">
+                  <p className="text-xs uppercase tracking-wider text-accent-primary">{row.label}</p>
+                  <p className="mt-1.5 text-sm font-medium text-text-primary">{row.value}</p>
+                </div>
+              ))}
             </div>
-
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/50 p-5">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-                Recommended Next Move
-              </p>
-              <p className="mt-2 text-lg font-semibold text-white">
-                Align campaign execution to one measurable 90-day growth motion.
-              </p>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
-    </PageContainer>
+    </div>
+
+      {/* Section 2 — How It Works */}
+      <section className="border-t border-surface-border bg-surface-card">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <p className="mb-8 text-xs uppercase tracking-widest text-accent-primary">
+            How It Works
+          </p>
+          <div className="grid gap-8 md:grid-cols-3">
+            {steps.map((step) => (
+              <div key={step.number}>
+                <p className="text-4xl font-bold text-surface-border">{step.number}</p>
+                <p className="mb-1 mt-2 text-base font-semibold text-text-primary">{step.title}</p>
+                <p className="text-sm text-text-secondary">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3 — Five Domains */}
+      <section className="border-t border-surface-border bg-surface-base">
+        <div className="mx-auto max-w-7xl px-6 py-16">
+          <p className="mb-8 text-xs uppercase tracking-widest text-accent-primary">
+            The Diagnostic Covers
+          </p>
+          <div className="flex flex-wrap gap-3">
+            {domains.map((domain) => (
+              <span
+                key={domain}
+                className="rounded-full border border-surface-border bg-surface-elevated px-5 py-2.5 text-sm font-medium text-text-primary"
+              >
+                {domain}
+              </span>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-text-muted">
+            Three questions per domain. Each answer maps to a maturity level from reactive to systematic.
+          </p>
+        </div>
+      </section>
+    </>
   )
 }

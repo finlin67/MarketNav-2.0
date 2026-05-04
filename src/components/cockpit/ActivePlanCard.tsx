@@ -18,33 +18,26 @@ interface Props {
 
 export function ActivePlanCard({ primaryConstraint, planType, recommendedNextMove }: Props) {
   return (
-    <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-5 sm:p-6">
-      <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
-          Active Flight Plan
-        </p>
-        <span className="shrink-0 rounded-full border border-sky-300/20 bg-sky-400/10 px-2.5 py-0.5 text-xs font-medium text-sky-300">
-          Active
-        </span>
-      </div>
+    <div className="rounded-xl border border-surface-border bg-surface-card p-6">
+      <p className="text-xs uppercase tracking-wider text-text-muted">Active Flight Plan</p>
 
-      <h3 className="mt-3 text-lg font-semibold tracking-[-0.02em] text-white">
+      <h3 className="mt-3 text-xl font-bold text-text-primary">
         {PLAN_TYPE_LABELS[planType]}
       </h3>
-      <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-amber-400">
+      <p className="mt-1 text-xs uppercase tracking-wider text-accent-gold">
         {primaryConstraint}
       </p>
 
-      <p className="mt-4 text-sm leading-6 text-slate-400">
+      <p className="mt-4 text-sm leading-relaxed text-text-secondary">
         {recommendedNextMove}
       </p>
 
-      <div className="mt-5 border-t border-slate-800 pt-5">
+      <div className="mt-5 border-t border-surface-border pt-5">
         <Link
           to="/plan"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-sky-300 transition hover:text-sky-200"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-accent-primary transition hover:text-accent-secondary"
         >
-          View 90-Day Plan
+          View 90-Day Plan →
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

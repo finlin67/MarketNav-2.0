@@ -5,36 +5,33 @@ interface Props {
   isStrongestArea: boolean
 }
 
-export function DomainScoreRow({ label, score, isPrimaryConstraint, isStrongestArea }: Props) {
-  const barColor = isPrimaryConstraint
-    ? 'bg-amber-400'
-    : isStrongestArea
-      ? 'bg-emerald-400'
-      : 'bg-sky-400/70'
+function barColor(score: number): string {
+  if (score >= 75) return 'bg-accent-green'
+  if (score >= 50) return 'bg-accent-primary'
+  return 'bg-accent-gold'
+}
 
+export function DomainScoreRow({ label, score, isPrimaryConstraint, isStrongestArea }: Props) {
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <span className="text-sm font-medium text-white">{label}</span>
-          {isPrimaryConstraint && (
-            <span className="rounded-full border border-amber-300/20 bg-amber-400/10 px-2 py-0.5 text-xs font-medium text-amber-300">
-              Primary Constraint
-            </span>
-          )}
+          <span className="text-sm font-medium text-text-primary">{label}</span>
           {isStrongestArea && (
-            <span className="rounded-full border border-emerald-300/20 bg-emerald-400/10 px-2 py-0.5 text-xs font-medium text-emerald-300">
+            <span className="rounded-full bg-accent-green/20 px-2 py-0.5 text-xs text-accent-green">
               Strongest Area
             </span>
           )}
+          {isPrimaryConstraint && (
+            <span className="rounded-full bg-accent-gold/20 px-2 py-0.5 text-xs text-accent-gold">
+              Primary Constraint
+            </span>
+          )}
         </div>
-        <span className="shrink-0 text-sm font-semibold tabular-nums text-white">{score}</span>
+        <span className="shrink-0 font-mono text-sm text-accent-primary">{score}</span>
       </div>
-      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-        <div
-          className={`h-1.5 rounded-full ${barColor}`}
-          style={{ width: `${score}%` }}
-        />
+      <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated">
+        <div className={`h-1.5 rounded-full ${barColor(score)}`} style={{ width: `${score}%` }} />
       </div>
     </div>
   )
